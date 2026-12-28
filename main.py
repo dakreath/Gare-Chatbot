@@ -81,8 +81,8 @@ while True:
         response = client.chat.completions.create(
             model="gpt-4.1-mini",
             messages=messages,
-            max_completion_tokens=150
-            temperature=1.0
+            max_completion_tokens=150,
+            temperature=1.5
         )
 
     except AuthenticationError:

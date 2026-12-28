@@ -1,6 +1,8 @@
 # Gare — Python AI Chatbot
 
 Gare is a command-line AI chatbot built with Python and the OpenAI API. Designed as a conversational Python tutor, it allows users to ask questions, receive AI-generated responses, and maintain conversation context during an active session.
+I used minimal implementation to save token usage so not to cost me much.
+Try Gare, it is fun
 
 ## Features
 
@@ -94,3 +96,7 @@ python main.py
 **In Development**
 
 Gare is a hands-on project focused on learning Python, API integration, error handling, and the fundamentals of building AI-powered applications.
+
+## Acknowledgements
+
+This project was inspired by the [OpenAI API Python project](https://roadmap.sh/projects/openai-api-python) from [roadmap.sh](https://roadmap.sh/).
