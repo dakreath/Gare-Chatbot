@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Bot, ChevronUp, LogOut, PanelLeft, Settings, Trash2, UserRound } from 'lucide-react'
+import { Bookmark, Bot, ChevronUp, LogOut, PanelLeft, Settings, Trash2, UserRound } from 'lucide-react'
 import ApiKeyModal from './ApiKeyModal'
 
 // just samples for now
@@ -31,20 +31,24 @@ function Session({ label, open, onClick, onClear }) {
 
 function AccountCard() {
   return (
-    <div className="flex flex-col gap-6 rounded-card border border-accent bg-accent-soft p-4 shadow-card">
-      <div className="flex flex-col gap-1">
-        <span className="text-sm font-medium">Keep your notes</span>
-        <span className="text-xs text-muted">Make an account to save your sessions and share them with classmates.</span>
+    <div className="flex flex-col gap-3 glass rounded-card border-[0.5px] p-3.5 shadow-card">
+      <div className="flex items-center gap-2.5">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-primary-soft text-primary-strong">
+          <Bookmark size={16} />
+        </span>
+        <span className="text-sm font-semibold">Keep your notes</span>
       </div>
+      <p className="text-xs leading-relaxed text-muted">Save your chats and share them with classmates.</p>
       {/* TODO: these do nothing yet */}
-      <div className="flex flex-col gap-1">
-        <button className="rounded-control bg-primary px-3 py-2 shadow-control transition hover:bg-primary-hover">
-          <span className="block text-sm font-medium text-on-primary">Sign in</span>
+      <button className="rounded-[10px] bg-primary px-3 py-2 shadow-control transition hover:bg-primary-hover">
+        <span className="block text-sm font-medium text-on-primary">Create account</span>
+      </button>
+      <p className="text-center text-xs text-muted">
+        Have one?{' '}
+        <button className="hover:underline">
+          <span className="text-xs font-medium text-primary-strong">Sign in</span>
         </button>
-        <button className="rounded-control px-3 py-2 transition hover:bg-surface">
-          <span className="block text-sm font-medium text-primary-strong">Create account</span>
-        </button>
-      </div>
+      </p>
     </div>
   )
 }
@@ -71,7 +75,7 @@ export default function Sidebar({ open = false, onClose, onClear, title = '' }) 
       className={`fixed inset-y-0 left-0 z-40 flex w-60 flex-col overflow-y-auto border-r border-border bg-background px-4 py-6 transition-transform duration-200 md:static md:z-auto md:shrink-0 md:translate-x-0 md:self-stretch ${open ? 'translate-x-0' : '-translate-x-full'} ${mini ? 'md:w-[82px]' : ''}`}
     >
       <div className={`flex items-center gap-2.5 px-1 py-4 ${mini ? 'md:flex-col md:px-0' : ''}`}>
-        <div className="flex h-10 w-10 items-center justify-center rounded-card bg-foreground text-on-ink shadow-control">
+        <div className="flex h-10 w-10 items-center justify-center rounded-card bg-foreground text-on-ink">
           <Bot size={22} />
         </div>
         <div className={`flex grow flex-col ${hide}`}>
@@ -117,7 +121,7 @@ export default function Sidebar({ open = false, onClose, onClear, title = '' }) 
 
       <div className="relative mt-4 border-t border-border pt-3">
         {menuOpen && (
-          <div className="absolute bottom-full left-0 mb-2 flex w-full flex-col gap-2 rounded-card border border-border bg-surface p-2 shadow-card">
+          <div className="absolute bottom-full left-0 mb-2 flex w-full flex-col gap-2 rounded-card border-[0.5px] border-border bg-surface p-2 shadow-card">
             <MenuItem
               icon={Settings}
               label="Settings"

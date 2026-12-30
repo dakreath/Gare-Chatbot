@@ -30,7 +30,7 @@ export default function Faq() {
               type="button"
               onClick={() => setOpenIndex(isOpen ? null : i)}
               aria-expanded={isOpen}
-              className={`rounded-full border border-solid px-3 py-1 transition ${isOpen ? 'border-primary bg-primary-soft text-foreground' : 'border-border bg-surface text-muted hover:border-primary'}`}
+              className={`rounded-full border-[0.5px] px-3 py-1 shadow-control transition ${isOpen ? 'border-primary bg-primary-soft text-foreground' : 'border-border bg-surface text-muted hover:border-primary'}`}
             >
               <span className="text-xs font-medium">{q}</span>
             </button>

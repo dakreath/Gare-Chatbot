@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-const bubble = 'max-w-[80%] rounded-card border border-secondary/50 bg-secondary-soft p-3 text-sm shadow-card'
+const bubble = 'max-w-[80%] rounded-card border-[0.5px] border-secondary/35 bg-secondary-soft p-3 text-sm shadow-card'
 
 // one question with its answer. the question sticks on top until the next one comes
 export default function Exchange({ question, children }) {

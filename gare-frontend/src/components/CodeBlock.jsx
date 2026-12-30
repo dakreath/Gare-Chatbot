@@ -11,7 +11,7 @@ function CodeBlock({ code }) {
   }
 
   return (
-    <div className="my-2 overflow-hidden rounded-lg border border-solid border-border bg-surface-secondary">
+    <div className="my-2 overflow-hidden rounded-lg border-[0.5px] border-border bg-surface-secondary">
       <div className="flex justify-end px-3 py-1.5">
         <button
           onClick={copy}

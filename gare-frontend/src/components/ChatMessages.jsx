@@ -65,7 +65,7 @@ export default function ChatMessages({ messages, loading, onPick, onRegenerate, 
       {showJump && (
         <button
           onClick={jump}
-          className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-border bg-surface/75 backdrop-blur-md px-3 py-1.5 text-sm font-medium text-primary-strong shadow-control transition hover:bg-primary-soft"
+          className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full border-[0.5px] border-border bg-surface/75 backdrop-blur-md px-3 py-1.5 text-sm font-medium text-primary-strong shadow-control transition hover:bg-primary-soft"
         >
           <ArrowDown size={14} />
           Back to latest

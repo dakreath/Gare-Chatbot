@@ -10,7 +10,7 @@ export default function Toast({ message, onDone }) {
   return (
     <div
       role="status"
-      className="fixed bottom-24 left-1/2 z-50 -translate-x-1/2 rounded-control border border-border bg-surface/75 backdrop-blur-md px-4 py-2.5 text-sm font-medium text-foreground shadow-card"
+      className="fixed bottom-24 left-1/2 z-50 -translate-x-1/2 rounded-control border-[0.5px] border-border bg-surface/75 backdrop-blur-md px-4 py-2.5 text-sm font-medium text-foreground shadow-card"
     >
       {message}
     </div>

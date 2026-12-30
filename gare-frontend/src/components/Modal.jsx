@@ -9,7 +9,7 @@ export default function Modal({ title, subtitle, onClose, children }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
-        className="m-auto flex w-full max-w-[440px] flex-col overflow-hidden rounded-card border border-border bg-surface shadow-card"
+        className="m-auto flex w-full max-w-[440px] flex-col overflow-hidden rounded-card border-[0.5px] border-border bg-surface shadow-card"
       >
         <div className="flex items-start gap-3 border-b border-border bg-background p-5">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-card bg-foreground text-on-ink">

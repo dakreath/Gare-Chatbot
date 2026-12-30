@@ -62,7 +62,7 @@ export default function AssistantTurn({ turn, disabled, onRegenerate, onSwitch, 
 
   return (
     <div className="flex flex-col self-stretch">
-      <div className="flex w-full flex-col gap-3 glass rounded-card border p-3 shadow-card sm:max-w-[528px]">
+      <div className="flex w-full flex-col gap-3 glass rounded-card border-[0.5px] p-3 shadow-card sm:max-w-[528px]">
         <div className="flex gap-3 self-stretch">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-control bg-primary text-on-primary">
             <Bot size={16} />

@@ -40,14 +40,14 @@
   /* Glass surface: top, bottom, edge */
   --glass-top: #fff;
   --glass-bottom: #fafdfe;
-  --glass-edge: rgb(6 40 44 / 0.1);
+  --glass-edge: rgb(6 40 44 / 0.07);
 
   /* Borders */
-  --border: #cbe2e4;
+  --border: #dbecee;
 
   /* Soft shadows, tinted to match the text colour */
-  --soft-control: inset 0 1px 0 rgb(255 255 255 / 0.5), inset 0 -1px 0 rgb(6 40 44 / 0.06), 0 1px 2px rgb(6 40 44 / 0.06);
-  --soft-card: inset 0 1px 0 #fff, 0 1px 2px rgb(6 40 44 / 0.04), 0 4px 12px -4px rgb(6 40 44 / 0.08);
+  --soft-control: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 1px 3px rgb(6 40 44 / 0.09);
+  --soft-card: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 1px 2px rgb(6 40 44 / 0.04), 0 3px 10px -2px rgb(6 40 44 / 0.08);
 
   /* Status */
   --success: #00717a;
@@ -76,11 +76,11 @@
 
   --glass-top: #15292c;
   --glass-bottom: #0c1b1d;
-  --glass-edge: rgb(255 255 255 / 0.1);
-  --border: #213639;
+  --glass-edge: rgb(255 255 255 / 0.07);
+  --border: #1a2d30;
 
-  --soft-control: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 2px rgb(0 0 0 / 0.4);
-  --soft-card: inset 0 1px 0 rgb(255 255 255 / 0.09), 0 4px 14px -4px rgb(0 0 0 / 0.5);
+  --soft-control: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 1px 3px rgb(0 0 0 / 0.3);
+  --soft-card: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 3px 10px -2px rgb(0 0 0 / 0.35);
 
   --danger: #f59aa0;
   --danger-soft: #42222a;

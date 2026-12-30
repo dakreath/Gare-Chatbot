@@ -34,7 +34,7 @@ export default function SaveHistoryDialog({ title, count, onClose, onLeave, onTo
         </div>
 
         <div className="flex gap-3">
-          <button onClick={onLeave} className="flex-1 rounded-control border border-border px-3 py-2.5 transition hover:bg-surface-secondary">
+          <button onClick={onLeave} className="flex-1 rounded-control border-[0.5px] border-border px-3 py-2.5 shadow-control transition hover:bg-surface-secondary">
             <span className="text-sm font-medium">Start fresh</span>
           </button>
           <button onClick={onClose} className="flex-1 rounded-control bg-primary px-3 py-2.5 shadow-control transition hover:bg-primary-hover">

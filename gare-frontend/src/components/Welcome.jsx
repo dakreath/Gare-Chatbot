@@ -44,7 +44,7 @@ export default function Welcome({ onPick }) {
           <button
             key={title}
             onClick={() => onPick(prompt)}
-            className="flex items-center gap-3 rounded-card glass border px-3 py-2.5 text-left text-foreground shadow-card transition hover:-translate-y-0.5 hover:border-primary"
+            className="flex items-center gap-3 rounded-card glass border-[0.5px] px-3 py-2.5 text-left text-foreground shadow-card transition hover:-translate-y-0.5 hover:border-primary"
           >
             <div className={`flex shrink-0 items-center justify-center rounded-control p-2 ${tile}`}>
               <Icon size={18} />

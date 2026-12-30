@@ -69,7 +69,7 @@ export default function ChatInput({ onSend, disabled = false, onToast }) {
             }
           }}
           placeholder="What are you stuck on?"
-          className={`max-h-48 min-h-11 w-full resize-none overflow-y-auto rounded-control glass border shadow-card px-3.5 py-3 text-sm text-foreground outline-none placeholder:text-muted disabled:bg-surface-secondary disabled:text-disabled ${border}`}
+          className={`max-h-48 min-h-11 w-full resize-none overflow-y-auto rounded-control glass border-[0.5px] shadow-control px-3.5 py-3 text-sm text-foreground outline-none placeholder:text-muted disabled:bg-surface-secondary disabled:text-disabled ${border}`}
         />
         {tooLong && (
           <p className="text-xs text-danger">That’s a bit long. Keep it under {MAX_LENGTH} characters.</p>

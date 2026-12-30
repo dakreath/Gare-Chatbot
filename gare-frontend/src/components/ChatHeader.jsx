@@ -29,7 +29,7 @@ export default function ChatHeader({ onMenu, onBot, onNewChat }) {
         onClick={onBot}
         aria-label="Gare AI"
         title="Gare AI"
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control glass border text-primary-strong shadow-control transition hover:bg-surface-secondary"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control glass border-[0.5px] text-primary-strong shadow-control transition hover:bg-surface-secondary"
       >
         <Bot size={18} />
       </button>

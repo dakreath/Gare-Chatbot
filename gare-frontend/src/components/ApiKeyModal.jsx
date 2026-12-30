@@ -76,7 +76,7 @@ export default function ApiKeyModal({ onClose }) {
                 autoComplete="off"
                 spellCheck={false}
                 placeholder="sk-..."
-                className={`w-full rounded-control border border-solid bg-background py-2.5 pr-11 pl-3.5 text-sm text-foreground outline-none placeholder:text-muted ${error ? 'border-danger' : 'border-border focus:border-primary-strong'}`}
+                className={`w-full rounded-control border-[0.5px] bg-background shadow-control py-2.5 pr-11 pl-3.5 text-sm text-foreground outline-none placeholder:text-muted ${error ? 'border-danger' : 'border-border focus:border-primary-strong'}`}
               />
               <button
                 type="button"
