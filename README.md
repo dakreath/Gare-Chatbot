@@ -14,6 +14,10 @@ Gare is an AI study assistant with a Python chatbot powered by the OpenAI API an
 |---|---|---|
 | ![API key setup window](docs/gare-api-key.png) | ![Window shown before leaving a chat](docs/gare-leave-chat.png) | ![Microphone listening while a reply loads](docs/gare-voice.png) |
 
+**Python chatbot in the terminal**
+
+![A conversation with Gare in the terminal](docs/gare-terminal.png)
+
 ## Features
 
 **Web app**
