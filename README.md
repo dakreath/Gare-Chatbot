@@ -1,102 +1,91 @@
-# Gare — Python AI Chatbot
+# Gare: AI Study Chatbot
 
-Gare is a command-line AI chatbot built with Python and the OpenAI API. Designed as a conversational Python tutor, it allows users to ask questions, receive AI-generated responses, and maintain conversation context during an active session.
-I used minimal implementation to save token usage so not to cost me much.
-Try Gare, it is fun
+Gare is an AI study assistant with a Python chatbot powered by the OpenAI API and a responsive React web interface. I am building it to strengthen my React, Tailwind CSS, Python, and frontend skills as I move into backend development.
+
+> **Status:** in development. The Python chatbot returns real AI responses in the terminal. The web app currently shows placeholder replies until the two are connected.
+
+| Light mode | Dark mode |
+|---|---|
+| ![Gare welcome screen in light mode](docs/gare-light.png) | ![Gare welcome screen in dark mode](docs/gare-dark.png) |
 
 ## Features
 
-- AI-powered conversations using the OpenAI API.
-- Session-based conversation history.
-- Clear conversation history without restarting the program.
-- Input validation for empty messages.
-- API error handling for authentication, rate limits, and connection failures.
-- Response validation to handle empty AI responses.
-- Multiple commands for ending a session.
-- Consistent chatbot identity through system instructions.
+**Web app**
 
-## API Experiments
+- Responsive chat interface with light and dark modes
+- Regenerate replies and switch between versions
+- Questions stay pinned while you scroll through long answers
+- Voice input and read aloud, in supported browsers
+- Copy buttons for replies and code blocks
 
-As part of this project, I experimented with OpenAI API parameters:
+**Python chatbot**
 
-- **Temperature:** Compared values of `0.0` and `1.0` to observe how response variation changes.
-- **Max completion tokens:** Used `max_completion_tokens` to limit the maximum generated response length.
-- **System message:** Customized the chatbot's identity and behavior through system instructions.
+- Keeps conversation context during a session
+- Handles invalid API keys, rate limits, connection errors, and empty responses
+- Limits response length to control token costs
 
-These experiments helped me understand how API parameters influence AI-generated responses.
+I also experimented with temperature, token limits, and system prompts to see how they affect responses.
 
-## Technologies Used
+## Tech Stack
 
-- Python
-- OpenAI Python SDK
-- OpenAI API (`gpt-4.1-mini`)
-- python-dotenv
+| Area | Tools |
+|---|---|
+| Frontend | React 19, Vite, Tailwind CSS v4 |
+| Backend | Python, OpenAI API (`gpt-4.1-mini`) |
 
-## Project Structure
-
-```text
-python/
-├── main.py
-├── README.md
-└── .gitignore
-```
-
-## Installation
-
-1. Clone the repository:
+## Getting Started
 
 ```bash
-git clone YOUR_REPOSITORY_URL
-cd python
+git clone https://github.com/dakreath/Gare-Chatbot.git
+cd Gare-Chatbot
 ```
 
-2. Create and activate a virtual environment:
+### Web app
 
 ```bash
-python -m venv venv
+cd gare-frontend
+npm install
+npm run dev
+```
+
+### Python chatbot
+
+From the project root:
+
+```bash
+cd gare-backend
+python3 -m venv venv
 source venv/bin/activate
-```
-
-3. Install dependencies:
-
-```bash
 pip install openai python-dotenv
 ```
 
-4. Create a `.env` file in the project root:
+Create a `.env` file in `gare-backend`:
 
 ```env
 OPENAI_API_KEY=your_api_key_here
 ```
 
-5. Run the chatbot:
+Start the chatbot:
 
 ```bash
 python main.py
 ```
 
-## Available Commands
+Type `clear` to reset the conversation, or `exit` to quit.
 
-| Command | Description |
-|---|---|
-| `clear` | Clear conversation history |
-| `exit` | End the session |
-| `quit` | End the session |
-| `bye` | End the session |
-| `goodbye` | End the session |
+## Project Structure
 
-## Current Limitations
+```text
+├── gare-backend/     # Python chatbot
+└── gare-frontend/    # React web app
+```
 
-- Conversation history is lost when the program closes.
-- No persistent memory between sessions.
-- Terminal-based interaction only.
+## Roadmap
 
-## Project Status
-
-**In Development**
-
-Gare is a hands-on project focused on learning Python, API integration, error handling, and the fundamentals of building AI-powered applications.
+- [ ] Connect the web app to the Python backend
+- [ ] Save chat history
+- [ ] Add user accounts
 
 ## Acknowledgements
 
-This project was inspired by the [OpenAI API Python project](https://roadmap.sh/projects/openai-api-python) from [roadmap.sh](https://roadmap.sh/).
+The Python chatbot is based on the [OpenAI API Python project](https://roadmap.sh/projects/openai-api-python) from [roadmap.sh](https://roadmap.sh/).

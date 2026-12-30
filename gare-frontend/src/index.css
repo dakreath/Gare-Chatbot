@@ -1,111 +1,172 @@
+@import "tailwindcss";
+
+/* =================================
+   GARE THEME
+   Change the look here. Components only use the token names.
+================================= */
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  color-scheme: light;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* Backgrounds */
+  --background: #effafb;
+  --surface: #ffffff;
+  --surface-secondary: #e0f2f3;
+  --overlay: rgb(6 19 20 / 0.45);
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Text */
+  --foreground: #061314;
+  --muted: #4a6063;
+  --disabled: #6f8487;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  /* Brand: on-primary is text on primary, primary-strong is for links and icons on light */
+  --primary: #4abfcb;
+  --primary-hover: #6bccd6;
+  --on-primary: #061314;
+  --primary-soft: #d2eff2;
+  --primary-strong: #006a73;
+
+  /* Secondary */
+  --secondary: #df908c;
+  --secondary-soft: #f5dbda;
+
+  /* Accent */
+  --accent: #d3c960;
+  --accent-soft: #f1eecc;
+
+  /* Icon on the dark tiles (logo, Send) */
+  --on-ink: #4abfcb;
+
+  /* Glass surface: top, bottom, edge */
+  --glass-top: #fff;
+  --glass-bottom: #fafdfe;
+  --glass-edge: rgb(6 40 44 / 0.1);
+
+  /* Borders */
+  --border: #cbe2e4;
+
+  /* Soft shadows, tinted to match the text colour */
+  --soft-control: inset 0 1px 0 rgb(255 255 255 / 0.5), inset 0 -1px 0 rgb(6 40 44 / 0.06), 0 1px 2px rgb(6 40 44 / 0.06);
+  --soft-card: inset 0 1px 0 #fff, 0 1px 2px rgb(6 40 44 / 0.04), 0 4px 12px -4px rgb(6 40 44 / 0.08);
+
+  /* Status */
+  --success: #00717a;
+  --danger: #b02a37;
+  --danger-soft: #fbe3e4;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+/* dark mode, only what changes */
+[data-theme='dark'] {
+  color-scheme: dark;
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+  --background: #061314;
+  --surface: #0f2022;
+  --surface-secondary: #182c2f;
+  --overlay: rgb(0 0 0 / 0.6);
+
+  --foreground: #eaf6f7;
+  --muted: #9db4b7;
+  --disabled: #71888b;
+
+  --primary-soft: #14383c;
+  --primary-strong: #7fd8e1;
+  --secondary-soft: #40282a;
+  --accent-soft: #2a2a18;
+  --on-ink: #006a73;
+
+  --glass-top: #15292c;
+  --glass-bottom: #0c1b1d;
+  --glass-edge: rgb(255 255 255 / 0.1);
+  --border: #213639;
+
+  --soft-control: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 2px rgb(0 0 0 / 0.4);
+  --soft-card: inset 0 1px 0 rgb(255 255 255 / 0.09), 0 4px 14px -4px rgb(0 0 0 / 0.5);
+
+  --danger: #f59aa0;
+  --danger-soft: #42222a;
+}
+
+/* Tailwind custom utilities */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-overlay: var(--overlay);
+
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-disabled: var(--disabled);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-strong: var(--primary-strong);
+  --color-secondary: var(--secondary);
+  --color-secondary-soft: var(--secondary-soft);
+
+  --color-on-ink: var(--on-ink);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-border: var(--border);
+
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+
+  /* Shape: controls are buttons and inputs, cards are containers */
+  --radius-control: 6px;
+  --radius-card: 14px;
+
+  --shadow-control: var(--soft-control);
+  --shadow-card: var(--soft-card);
+}
+
+/* polished surface: bright top, thin edge. the canvas itself stays flat */
+@utility glass {
+  background: linear-gradient(180deg, var(--glass-top), var(--glass-bottom));
+  border-color: var(--glass-edge);
+}
+
+/* Global styles */
+
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  font-family: 'Inter Variable', 'Inter', sans-serif;
+  background: var(--background);
+  color: var(--foreground);
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+button,
+input,
+textarea {
+  font: inherit;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+:focus-visible:not(input, textarea) {
+  outline: 2px solid var(--primary-strong);
+  outline-offset: 2px;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+/* mic bars, they stay still if the device asks for less motion */
+.voice-bar {
+  transform: scaleY(0.4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .voice-bar {
+    animation: voice 0.9s ease-in-out infinite;
   }
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+
+@keyframes voice {
+  50% {
+    transform: scaleY(1);
   }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
 }

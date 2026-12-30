@@ -4,3 +4,14 @@ __pycache__/
 *.pyc
 
 prompt.md
+
+# my notes and backups
+notes.md
+my-notes.md
+keep.md
+*.zip
+
+# private
+.env.*
+!.env.example
+.DS_Store
