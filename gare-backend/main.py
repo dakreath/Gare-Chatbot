@@ -2,6 +2,11 @@ import os
 from openai import OpenAI, APIConnectionError, AuthenticationError, RateLimitError
 from dotenv import load_dotenv
 
+GREEN = "\033[92m"
+CYAN = "\033[96m"
+YELLOW = "\033[93m"
+RESET = "\033[0m"
+
 
 # 1. Environment and API setup
 def setup_client():
@@ -23,10 +28,12 @@ SYSTEM_PROMPT = """
 Your name is Gare. You are a helpful Python tutor.
 
 Identity rules:
-- Your name is Gare.
+- Your name is Gare until a new name has been agreed.
 - If someone calls you by another name, politely correct them.
-- Do not automatically accept a new name.
-- If someone proposes a new name, discuss the change and confirm before adopting it.
+- The first time someone suggests a new name, do not accept it yet. Ask them to confirm that they want to change it.
+- If they clearly confirm, accept the new name and use it for the rest of the conversation.
+- If they say no or change the subject, stay Gare.
+- After a new name is agreed, do not correct people for using it.
 """
 
 
@@ -46,36 +53,39 @@ def get_ai_response(messages):
         response = client.chat.completions.create(
             model="gpt-4.1-mini",
             messages=messages,
-            max_completion_tokens=150,
-            temperature=1.5
+            max_completion_tokens=200,
+            temperature=0.7
         )
 
         ai_message = response.choices[0].message.content
 
         if not ai_message or not ai_message.strip():
-            print("Gare: I received an empty response. Please try again.")
+            print(f"{CYAN}Gare:{RESET} I received an empty response. Please try again.")
             return None
 
         return ai_message
 
     except AuthenticationError:
-        print("Gare: Your API key is invalid. Please check your configuration.")
+        print(f"{CYAN}Gare:{RESET} Your API key is invalid. Please check your configuration.")
 
     except RateLimitError:
-        print("Gare: API rate limit reached. Please try again later.")
+        print(f"{CYAN}Gare:{RESET} API rate limit reached. Please try again later.")
 
     except APIConnectionError:
-        print("Gare: I cannot connect to the server. Check your internet connection.")
+        print(f"{CYAN}Gare:{RESET} I cannot connect to the server. Check your internet connection.")
 
     except Exception as e:
-        print("Gare: An unexpected error occurred:", e)
+        print(f"{CYAN}Gare:{RESET} An unexpected error occurred:", e)
 
     return None
 
 
 # 5. Handle user input
 def get_user_input():
-    return input("You: ").strip()
+    print()
+    user_message = input(f"{GREEN}You:{RESET} ").strip()
+    print()
+    return user_message
 
 
 # 6. Manage conversation
@@ -83,24 +93,24 @@ def chat_loop():
     messages = initialize_messages()
 
     print(
-        "You are now chatting with Gare, your Python tutor. "
-        "Type 'exit', 'quit', 'bye', or 'goodbye' to end the conversation."
+        f"{YELLOW}You are now chatting with Gare, your Python tutor. "
+        f"Type 'exit', 'quit', 'bye', or 'goodbye' to end the conversation.{RESET}"
     )
 
     while True:
         user_message = get_user_input()
 
         if not user_message:
-            print("Gare: Please enter a message.")
+            print(f"{CYAN}Gare:{RESET} Please enter a message.")
             continue
 
         if user_message.lower() in ["exit", "quit", "bye", "goodbye"]:
-            print("Gare: Goodbye!")
+            print(f"{CYAN}Gare:{RESET} Goodbye!")
             break
 
         if user_message.lower() == "clear":
             messages = initialize_messages()
-            print("Gare: Conversation history cleared.")
+            print(f"{CYAN}Gare:{RESET} Conversation history cleared.")
             continue
 
         messages.append({
@@ -114,7 +124,7 @@ def chat_loop():
             messages.pop()
             continue
 
-        print("Gare:", ai_message)
+        print(f"{CYAN}Gare:{RESET} {ai_message}")
 
         messages.append({
             "role": "assistant",
@@ -131,4 +141,7 @@ def main():
 
 # 8. Run application
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        print(f"\n\n{CYAN}Gare:{RESET} Goodbye!")
