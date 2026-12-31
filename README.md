@@ -1,10 +1,14 @@
 # Gare: AI Study Chatbot
 
-Gare is an AI study assistant with a Python chatbot powered by the OpenAI API and a responsive React web interface. It started as a Python tutor and has grown into a study buddy for many subjects, from core programming languages to science, quizzes, and study planning.
+Gare is an AI study buddy that helps students understand what they are stuck on. Ask it to explain a concept, quiz you, teach you a programming language, or plan your study week, and it answers in plain words.
 
-I am building it to strengthen my React, Tailwind CSS, Python, and frontend skills as I move into backend development.
+**[Try Gare live](https://gare-chatbot.vercel.app)**
 
-> **Status:** in development. The Python chatbot returns real AI responses in the terminal. The web app gets its replies from the same Python backend. Chats are not saved, so they disappear on reload.
+## Why I Built It
+
+I built Gare to strengthen my frontend skills with React and to get better at connecting a frontend to a backend. It started as a Python tutor in the terminal. I then designed a React interface, connected the two with a FastAPI backend, and widened it to cover many subjects.
+
+> **Status:** live and still in development. Chats are not saved, so they disappear on reload. Accounts and chat history are not built yet.
 
 | Light mode | Dark mode |
 |---|---|
@@ -27,7 +31,7 @@ I am building it to strengthen my React, Tailwind CSS, Python, and frontend skil
 - Responsive chat interface with light and dark modes
 - Regenerate replies and switch between versions
 - Questions stay pinned while you scroll through long answers
-- Voice input and read aloud, in supported browsers
+- Voice input and read aloud with a stop button, in supported browsers
 - Copy buttons for replies and code blocks
 
 **Python chatbot**
@@ -115,6 +119,7 @@ Type `clear` to reset the conversation, or `exit` to quit.
 ## Roadmap
 
 - [x] Connect the web app to the Python backend
+- [x] Deploy to Vercel
 - [ ] Save chat history
 - [ ] Add user accounts
 
