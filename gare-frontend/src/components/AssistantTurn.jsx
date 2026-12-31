@@ -18,6 +18,15 @@ function TypingDots() {
   )
 }
 
+// Chrome can go quiet partway through long speech, so read it in short pieces
+function speechParts(text) {
+  return text
+    .replace(/```[\s\S]*?(```|$)/g, '\nCode example.\n') // code sounds awful out loud
+    .replace(/[*`#]/g, '')
+    .split(/(?<=[.!?:])\s+|\n+/)
+    .flatMap((s) => s.match(/\S.{0,179}(?=\s|$)|\S{180}/g) ?? []) // 180 characters max
+}
+
 // typing effect
 function Typed({ text, animate }) {
   const [shown, setShown] = useState(animate ? 0 : text.length)
@@ -57,7 +66,7 @@ export default function AssistantTurn({ turn, disabled, onRegenerate, onSwitch, 
   const speak = () => {
     if (!window.speechSynthesis) return onToast('Read aloud is not supported in this browser')
     window.speechSynthesis.cancel()
-    window.speechSynthesis.speak(new SpeechSynthesisUtterance(version.content))
+    speechParts(version.content).forEach((part) => window.speechSynthesis.speak(new SpeechSynthesisUtterance(part)))
   }
 
   return (
@@ -71,8 +80,8 @@ export default function AssistantTurn({ turn, disabled, onRegenerate, onSwitch, 
           {turn.status === 'pending' && <TypingDots />}
 
           {turn.status === 'error' && (
-            <div className="flex items-center self-start rounded-full bg-danger-soft px-2 py-1">
-              <span className="text-sm font-medium text-danger">That didn’t go through. Give it another try.</span>
+            <div className="flex items-center self-start rounded-control bg-danger-soft px-2 py-1">
+              <span className="text-sm font-medium text-danger">{turn.error}</span>
             </div>
           )}
 

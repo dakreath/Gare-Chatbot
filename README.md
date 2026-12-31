@@ -1,8 +1,8 @@
-# Gare: AI Study Chatbot
+# Co-hesive: AI Study Chatbot
 
-Gare is an AI study assistant with a Python chatbot powered by the OpenAI API and a responsive React web interface. I am building it to strengthen my React, Tailwind CSS, Python, and frontend skills as I move into backend development.
+Co-hesive is an AI study app. Its assistant, Gare, is a Python chatbot powered by the OpenAI API, with a responsive React web interface. I am building it to strengthen my React, Tailwind CSS, Python, and frontend skills as I move into backend development.
 
-> **Status:** in development. The Python chatbot returns real AI responses in the terminal. The web app currently shows placeholder replies until the two are connected.
+> **Status:** in development. The Python chatbot returns real AI responses in the terminal. The web app gets its replies from the same Python backend. Chats are not saved, so they disappear on reload.
 
 | Light mode | Dark mode |
 |---|---|
@@ -41,7 +41,7 @@ I also experimented with temperature, token limits, and system prompts to see ho
 | Area | Tools |
 |---|---|
 | Frontend | React 19, Vite, Tailwind CSS v4 |
-| Backend | Python, OpenAI API (`gpt-4.1-mini`) |
+| Backend | Python, FastAPI, OpenAI API (`gpt-4.1-mini`) |
 
 ## Getting Started
 
@@ -50,15 +50,7 @@ git clone https://github.com/dakreath/Gare-Chatbot.git
 cd Gare-Chatbot
 ```
 
-### Web app
-
-```bash
-cd gare-frontend
-npm install
-npm run dev
-```
-
-### Python chatbot
+### Backend setup
 
 From the project root:
 
@@ -66,7 +58,7 @@ From the project root:
 cd gare-backend
 python3 -m venv venv
 source venv/bin/activate
-pip install openai python-dotenv
+pip install -r requirements.txt
 ```
 
 Create a `.env` file in `gare-backend`:
@@ -75,7 +67,27 @@ Create a `.env` file in `gare-backend`:
 OPENAI_API_KEY=your_api_key_here
 ```
 
-Start the chatbot:
+### Web app
+
+Start the backend from `gare-backend`, with the virtual environment active:
+
+```bash
+uvicorn server:app --reload --port 8000
+```
+
+In a second terminal, from the project root:
+
+```bash
+cd gare-frontend
+npm install
+npm run dev
+```
+
+Then open the address Vite prints, usually `http://localhost:5173`.
+
+### Terminal chatbot
+
+From `gare-backend`, with the virtual environment active:
 
 ```bash
 python main.py
@@ -86,13 +98,13 @@ Type `clear` to reset the conversation, or `exit` to quit.
 ## Project Structure
 
 ```text
-├── gare-backend/     # Python chatbot
+├── gare-backend/     # Python chatbot and API server
 └── gare-frontend/    # React web app
 ```
 
 ## Roadmap
 
-- [ ] Connect the web app to the Python backend
+- [x] Connect the web app to the Python backend
 - [ ] Save chat history
 - [ ] Add user accounts
 

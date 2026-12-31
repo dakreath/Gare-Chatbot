@@ -25,7 +25,7 @@ client = setup_client()
 
 # 2. System instructions
 SYSTEM_PROMPT = """
-Your name is Gare. You are a helpful Python tutor.
+Your name is Gare. You are a friendly study buddy who helps with any subject, including programming languages.
 
 Identity rules:
 - Your name is Gare until a new name has been agreed.
@@ -53,7 +53,7 @@ def get_ai_response(messages):
         response = client.chat.completions.create(
             model="gpt-4.1-mini",
             messages=messages,
-            max_completion_tokens=200,
+            max_completion_tokens=100,
             temperature=0.7
         )
 
@@ -93,7 +93,7 @@ def chat_loop():
     messages = initialize_messages()
 
     print(
-        f"{YELLOW}You are now chatting with Gare, your Python tutor. "
+        f"{YELLOW}You are now chatting with Gare, your study buddy. "
         f"Type 'exit', 'quit', 'bye', or 'goodbye' to end the conversation.{RESET}"
     )
 

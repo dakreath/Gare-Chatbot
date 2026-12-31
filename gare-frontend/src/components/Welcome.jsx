@@ -1,4 +1,4 @@
-import { CalendarCheck, Lightbulb, ListChecks, PenLine } from 'lucide-react'
+import { CalendarCheck, CodeXml, Lightbulb, ListChecks } from 'lucide-react'
 
 const starters = [
   {
@@ -16,10 +16,10 @@ const starters = [
     tile: 'bg-primary text-on-primary',
   },
   {
-    title: 'Outline an essay',
-    description: 'Turn a rough topic into a plan.',
-    prompt: 'Help me outline a short essay on why good design matters in everyday products.',
-    icon: PenLine,
+    title: 'Core programming languages',
+    description: 'Java, Python, TypeScript, JavaScript, C.',
+    prompt: 'Teach me a core programming language. Ask me to pick Java, Python, TypeScript, JavaScript or C, and how much I already know, then start with a short first lesson.',
+    icon: CodeXml,
     tile: 'bg-secondary text-on-primary',
   },
   {
