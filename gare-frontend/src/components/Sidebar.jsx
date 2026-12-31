@@ -79,7 +79,7 @@ export default function Sidebar({ open = false, onClose, onClear, title = '' }) 
           <Bot size={22} />
         </div>
         <div className={`flex grow flex-col ${hide}`}>
-          <span className="text-base font-bold">Co-hesive</span>
+          <span className="text-base font-bold">Gare</span>
           <span className="text-xs text-muted">Your study buddy</span>
         </div>
         <button

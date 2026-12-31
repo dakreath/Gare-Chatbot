@@ -1,6 +1,6 @@
-# Co-hesive: AI Study Chatbot
+# Gare: AI Study Chatbot
 
-Co-hesive is an AI study app. Its assistant, Gare, is a Python chatbot powered by the OpenAI API, with a responsive React web interface. I am building it to strengthen my React, Tailwind CSS, Python, and frontend skills as I move into backend development.
+Gare is an AI study assistant with a Python chatbot powered by the OpenAI API and a responsive React web interface. I am building it to strengthen my React, Tailwind CSS, Python, and frontend skills as I move into backend development.
 
 > **Status:** in development. The Python chatbot returns real AI responses in the terminal. The web app gets its replies from the same Python backend. Chats are not saved, so they disappear on reload.
 
