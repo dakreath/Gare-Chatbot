@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Bot, Copy, RotateCcw, ThumbsUp, ThumbsDown, ChevronLeft, ChevronRight, Volume2 } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Bot, Copy, RotateCcw, ThumbsUp, ThumbsDown, ChevronLeft, ChevronRight, Square, Volume2 } from 'lucide-react'
 import { Reply } from './CodeBlock'
 
 function TypingDots() {
@@ -57,17 +57,30 @@ export default function AssistantTurn({ turn, disabled, onRegenerate, onSwitch, 
   const version = turn.versions[turn.active]
   const count = turn.versions.length
   const ok = turn.status === 'ok'
+  const [speaking, setSpeaking] = useState(false)
+  const lastPart = useRef(null)
 
   const copy = () => {
     navigator.clipboard?.writeText(version.content)
     onToast('Copied to clipboard')
   }
 
+  // press once to read aloud, again to stop
   const speak = () => {
-    if (!window.speechSynthesis) return onToast('Read aloud is not supported in this browser')
-    window.speechSynthesis.cancel()
-    speechParts(version.content).forEach((part) => window.speechSynthesis.speak(new SpeechSynthesisUtterance(part)))
+    const synth = window.speechSynthesis
+    if (!synth) return onToast('Read aloud is not supported in this browser')
+    synth.cancel()
+    if (speaking) return setSpeaking(false)
+
+    const parts = speechParts(version.content).map((part) => new SpeechSynthesisUtterance(part))
+    lastPart.current = parts.at(-1)
+    lastPart.current.onend = lastPart.current.onerror = () => setSpeaking(false)
+    parts.forEach((part) => synth.speak(part))
+    setSpeaking(true)
   }
+
+  // go quiet when I leave the chat or switch answers
+  useEffect(() => () => window.speechSynthesis?.cancel(), [turn.active])
 
   return (
     <div className="flex flex-col self-stretch">
@@ -123,7 +136,7 @@ export default function AssistantTurn({ turn, disabled, onRegenerate, onSwitch, 
             <div className="flex items-center gap-1">
               {ok && (
                 <>
-                  <IconBtn icon={Volume2} label="Read response aloud" onClick={speak} />
+                  <IconBtn icon={speaking ? Square : Volume2} label={speaking ? 'Stop reading' : 'Read response aloud'} active={speaking} onClick={speak} />
                   <IconBtn icon={Copy} label="Copy response" onClick={copy} />
                   <IconBtn icon={ThumbsUp} label="Good response" active={turn.feedback === 'up'} onClick={() => onFeedback(turn.id, turn.feedback === 'up' ? null : 'up')} />
                   <IconBtn icon={ThumbsDown} label="Bad response" active={turn.feedback === 'down'} onClick={() => onFeedback(turn.id, turn.feedback === 'down' ? null : 'down')} />
