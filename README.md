@@ -1,6 +1,8 @@
 # Gare: AI Study Chatbot
 
-Gare is an AI study assistant with a Python chatbot powered by the OpenAI API and a responsive React web interface. I am building it to strengthen my React, Tailwind CSS, Python, and frontend skills as I move into backend development.
+Gare is an AI study assistant with a Python chatbot powered by the OpenAI API and a responsive React web interface. It started as a Python tutor and has grown into a study buddy for many subjects, from core programming languages to science, quizzes, and study planning.
+
+I am building it to strengthen my React, Tailwind CSS, Python, and frontend skills as I move into backend development.
 
 > **Status:** in development. The Python chatbot returns real AI responses in the terminal. The web app gets its replies from the same Python backend. Chats are not saved, so they disappear on reload.
 
@@ -94,6 +96,14 @@ python main.py
 ```
 
 Type `clear` to reset the conversation, or `exit` to quit.
+
+## Deploying to Vercel
+
+`vercel.json` runs the web app and the backend in one Vercel project.
+
+1. Import the repo in Vercel and keep the root directory as the project root.
+2. Add `OPENAI_API_KEY` under **Environment Variables**, then deploy.
+3. Under **Firewall**, add a rate limit rule for the path `/api/chat`, counted by IP, so one visitor can't use up the OpenAI credit.
 
 ## Project Structure
 

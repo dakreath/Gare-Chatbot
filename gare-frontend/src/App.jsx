@@ -15,6 +15,7 @@ async function getReply(history) {
   }).catch(() => null)
 
   const data = await res?.json().catch(() => null)
+  if (res?.status === 429 && !data?.detail) throw new Error('That’s a lot of questions. Take a short break and try again.')
   if (!data) throw new Error('Can’t reach Gare. Is the backend running?')
   if (data.reply) return data.reply
   throw new Error(typeof data.detail === 'string' ? data.detail : 'That didn’t go through. Give it another try.')

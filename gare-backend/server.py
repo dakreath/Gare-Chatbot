@@ -8,11 +8,15 @@ from main import SYSTEM_PROMPT, client
 
 app = FastAPI()
 
+# limits so one visitor can't run up the OpenAI bill
+MAX_CHARS = 8000  # per message
+MAX_HISTORY = 20  # older messages are left out
+
 
 class Message(BaseModel):
     # only these two, so the browser can't send its own system prompt
     role: Literal["user", "assistant"]
-    content: str
+    content: str = Field(max_length=MAX_CHARS)
 
 
 class ChatRequest(BaseModel):
@@ -23,7 +27,7 @@ class ChatRequest(BaseModel):
 @app.post("/api/chat")
 def chat(request: ChatRequest):
     messages = [{"role": "system", "content": SYSTEM_PROMPT}]
-    messages += [m.model_dump() for m in request.messages]
+    messages += [m.model_dump() for m in request.messages[-MAX_HISTORY:]]
 
     try:
         response = client.chat.completions.create(
